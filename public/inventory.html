@@ -1,0 +1,92 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Inventory - Transactions</title>
+      <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body class="bg">
+      <div class="overlay"></div>
+
+      <header class="topbar">
+        <div class="brand">INVENTORY</div>
+        <nav class="nav">
+          <a href="/dashboard.html" class="navlink">Dashboard</a>
+          <a href="/stock.html" class="navlink">Stock</a>
+          <a href="/inventory.html" class="navlink">Inventory</a>
+          <a href="/users.html" class="navlink adminOnly">Users</a>
+          <a href="/logs.html" class="navlink">Logs</a>
+        </nav>
+        <div class="right">
+          <div id="me" class="me">...</div>
+          <button id="btnLogout" class="btn">Log Out</button>
+        </div>
+      </header>
+
+      <main class="main">
+
+<div class="page-title">Inventory Transactions</div>
+
+<div class="panel">
+  <div class="toolbar">
+    <div class="field">
+      <input id="q" class="input" placeholder="Search item / cluster / issued to / remarks..." />
+    </div>
+    <button id="btnSearch" class="btn">Search</button>
+    <button id="btnRefresh" class="btn">Refresh</button>
+  </div>
+
+  <div class="form-grid">
+    <div>
+      <label class="label">Date</label>
+      <input id="dt" class="input" type="date" />
+    </div>
+    <div>
+      <label class="label">Item Name</label>
+      <input id="item" class="input" />
+    </div>
+    <div>
+      <label class="label">Qty</label>
+      <input id="qty" class="input" type="number" />
+    </div>
+    <div>
+      <label class="label">Cluster</label>
+      <input id="cluster" class="input" />
+    </div>
+    <div>
+      <label class="label">Issued To</label>
+      <input id="issued_to" class="input" />
+    </div>
+    <div>
+      <label class="label">Remarks</label>
+      <input id="remarks" class="input" />
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button id="btnAdd" class="btn primary">SAVE</button>
+    <button id="btnUpdate" class="btn" disabled>UPDATE</button>
+    <button id="btnDelete" class="btn danger" disabled>DELETE</button>
+    <button id="btnClear" class="btn">CLEAR</button>
+  </div>
+
+  <table class="table" id="invTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Date</th><th>Item</th><th>Qty</th><th>Cluster</th><th>Issued To</th><th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="panel-note">Click a row to edit (same idea as double-click in ListView).</div>
+</div>
+
+      </main>
+
+      <script src="/js/api.js"></script>
+      <script src="/js/app.js"></script>
+      <script src="/js/inventory.js"></script>
+    </body>
+    </html>

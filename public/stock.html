@@ -1,0 +1,81 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Stock - Inventory</title>
+      <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body class="bg">
+      <div class="overlay"></div>
+
+      <header class="topbar">
+        <div class="brand">INVENTORY</div>
+        <nav class="nav">
+          <a href="/dashboard.html" class="navlink">Dashboard</a>
+          <a href="/stock.html" class="navlink">Stock</a>
+          <a href="/inventory.html" class="navlink">Inventory</a>
+          <a href="/users.html" class="navlink adminOnly">Users</a>
+          <a href="/logs.html" class="navlink">Logs</a>
+        </nav>
+        <div class="right">
+          <div id="me" class="me">...</div>
+          <button id="btnLogout" class="btn">Log Out</button>
+        </div>
+      </header>
+
+      <main class="main">
+
+<div class="page-title">Stock</div>
+
+<div class="panel">
+  <div class="toolbar">
+    <div class="field">
+      <input id="q" class="input" placeholder="Search item / cluster..." />
+    </div>
+    <button id="btnSearch" class="btn">Search</button>
+    <button id="btnRefresh" class="btn">Refresh</button>
+  </div>
+
+  <div class="form-grid">
+    <div>
+      <label class="label">Item</label>
+      <input id="item" class="input" />
+    </div>
+    <div>
+      <label class="label">Cluster</label>
+      <input id="cluster" class="input" />
+    </div>
+    <div>
+      <label class="label">Qty</label>
+      <input id="qty" class="input" type="number" />
+    </div>
+    <div>
+      <label class="label">Reorder</label>
+      <input id="reorder" class="input" type="number" />
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button id="btnSave" class="btn primary">ADD / UPDATE</button>
+    <button id="btnDelete" class="btn danger" disabled>DELETE</button>
+    <button id="btnClear" class="btn">CLEAR</button>
+  </div>
+
+  <table class="table" id="stockTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Item</th><th>Cluster</th><th>Qty</th><th>Reorder</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+      </main>
+
+      <script src="/js/api.js"></script>
+      <script src="/js/app.js"></script>
+      <script src="/js/stock.js"></script>
+    </body>
+    </html>

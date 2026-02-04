@@ -1,0 +1,175 @@
+:root{
+  --card:#ffffffde;
+  --ink:#111;
+  --muted:#555;
+  --line:#d9d9d9;
+  --btn:#111;
+  --btnText:#fff;
+  --danger:#b00020;
+  --warn:#c57f00;
+}
+
+*{box-sizing:border-box;font-family:Segoe UI,Tahoma,Arial,sans-serif;}
+html,body{height:100%;margin:0;}
+
+.bg{
+  background:url("/assets/warehouse_bg.png") center/cover no-repeat fixed;
+  position:relative;
+}
+
+.overlay{
+  position:fixed; inset:0;
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,.25);
+  pointer-events:none;
+}
+
+.card{
+  position:relative;
+  width:min(420px, 92vw);
+  margin: 8vh auto;
+  padding: 26px 26px 18px;
+  background: var(--card);
+  border:1px solid rgba(0,0,0,.15);
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+}
+
+.login-card .title{
+  text-align:center;
+  font-weight:800;
+  letter-spacing:.5px;
+  margin-bottom:14px;
+}
+.login-card .subtitle{
+  text-align:center;
+  font-weight:700;
+  margin: 8px 0 18px;
+}
+
+.label{display:block;margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--ink);}
+.input{
+  width:100%;
+  padding:10px 10px;
+  border:1px solid var(--line);
+  background:#fff;
+  outline:none;
+}
+.input:focus{border-color:#333;}
+.checkbox{display:flex;gap:8px;align-items:center;margin:10px 0 14px;color:var(--muted);font-size:13px;}
+.btn{
+  display:inline-flex; justify-content:center; align-items:center;
+  padding:10px 14px;
+  border:1px solid #000;
+  background:#fff;
+  cursor:pointer;
+  text-decoration:none;
+  color:#000;
+  font-weight:700;
+}
+.btn.primary{background:var(--btn);color:var(--btnText);}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.error{margin-top:12px;color:var(--danger);font-weight:700;min-height:18px;}
+.hint{margin-top:12px;color:var(--muted);font-size:12px;text-align:center;}
+
+.topbar{
+  position:sticky; top:0; z-index:5;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px;
+  background: rgba(255,255,255,.82);
+  border-bottom:1px solid rgba(0,0,0,.15);
+  backdrop-filter: blur(6px);
+}
+.brand{font-weight:900; letter-spacing:.6px;}
+.nav{display:flex; gap:10px; flex-wrap:wrap;}
+.navlink{color:#000; text-decoration:none; font-weight:800; font-size:13px; padding:6px 8px; border:1px solid transparent;}
+.navlink:hover{border-color:#000;}
+.right{display:flex; align-items:center; gap:10px;}
+.me{font-size:13px; font-weight:700; color:#111;}
+
+.main{padding:18px 14px 40px; max-width:1180px; margin:0 auto; position:relative;}
+
+.page-title{
+  font-size:20px; font-weight:900; margin:10px 0 14px;
+  background: rgba(255,255,255,.7);
+  display:inline-block;
+  padding:6px 10px;
+  border:1px solid rgba(0,0,0,.15);
+}
+
+.panel{
+  background: rgba(255,255,255,.86);
+  border:1px solid rgba(0,0,0,.15);
+  padding:14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+.panel-title{font-weight:900; margin-bottom:10px;}
+.panel-note{margin-top:10px;color:var(--muted);font-size:12px;}
+
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:12px;
+}
+.kpi{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.15);
+  padding:12px;
+}
+.kpi.warn{border-color:rgba(197,127,0,.6);}
+.kpi-label{color:var(--muted); font-size:12px; font-weight:800;}
+.kpi-value{font-size:32px; font-weight:900; margin-top:4px;}
+
+.split{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px;
+}
+@media (max-width: 900px){
+  .grid-3{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+}
+
+.toolbar{
+  display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.field{flex:1; min-width:240px;}
+
+.form-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+  margin: 10px 0 12px;
+}
+@media (max-width: 900px){
+  .form-grid{grid-template-columns:1fr;}
+}
+
+.btn-row{display:flex; gap:10px; flex-wrap:wrap; margin: 8px 0 12px;}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  font-size:13px;
+}
+.table th, .table td{
+  border:1px solid var(--line);
+  padding:8px 8px;
+  text-align:left;
+  vertical-align:top;
+}
+.table th{background:#f3f3f3;font-weight:900;}
+.table tbody tr:hover{background:#f9f9f9;cursor:pointer;}
+
+.badge{
+  display:inline-block;
+  padding:2px 8px;
+  border:1px solid rgba(0,0,0,.25);
+  font-weight:900;
+  font-size:12px;
+}
+.badge.ok{border-color:rgba(0,176,80,.7); color:rgb(0,120,55);}
+.badge.low{border-color:rgba(176,0,32,.7); color:rgb(176,0,32);}

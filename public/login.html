@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Inventory Management</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg">
+  <div class="overlay"></div>
+
+  <div class="card login-card">
+    <div class="title">INVENTORY MANAGEMENT</div>
+    <div class="subtitle">Login</div>
+
+    <label class="label">Username</label>
+    <input id="username" class="input" type="text" autocomplete="username" />
+
+    <label class="label">Password</label>
+    <input id="password" class="input" type="password" autocomplete="current-password" />
+
+    <label class="checkbox">
+      <input id="showPass" type="checkbox" />
+      Show Password
+    </label>
+
+    <button id="btnLogin" class="btn primary">LOGIN</button>
+
+    <div id="error" class="error"></div>
+
+    <div class="hint">Default: <b>admin</b> / <b>admin123</b></div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

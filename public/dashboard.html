@@ -1,0 +1,76 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Dashboard - Inventory</title>
+      <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body class="bg">
+      <div class="overlay"></div>
+
+      <header class="topbar">
+        <div class="brand">INVENTORY</div>
+        <nav class="nav">
+          <a href="/dashboard.html" class="navlink">Dashboard</a>
+          <a href="/stock.html" class="navlink">Stock</a>
+          <a href="/inventory.html" class="navlink">Inventory</a>
+          <a href="/users.html" class="navlink adminOnly">Users</a>
+          <a href="/logs.html" class="navlink">Logs</a>
+        </nav>
+        <div class="right">
+          <div id="me" class="me">...</div>
+          <button id="btnLogout" class="btn">Log Out</button>
+        </div>
+      </header>
+
+      <main class="main">
+
+<div class="page-title">Dashboard</div>
+
+<div class="grid-3">
+  <div class="kpi">
+    <div class="kpi-label">Total Stock Items</div>
+    <div id="kpiItems" class="kpi-value">0</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Total Quantity</div>
+    <div id="kpiQty" class="kpi-value">0</div>
+  </div>
+  <div class="kpi warn">
+    <div class="kpi-label">Low Stock</div>
+    <div id="kpiLow" class="kpi-value">0</div>
+  </div>
+</div>
+
+<div class="split">
+  <section class="panel">
+    <div class="panel-title">Top Items</div>
+    <table class="table" id="topTable">
+      <thead><tr><th>Item</th><th>Total Added</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">Quick Export</div>
+    <div class="btn-row">
+      <a class="btn" href="/api/export/stock">Export Stock (CSV)</a>
+      <a class="btn" href="/api/export/inventory">Export Inventory (CSV)</a>
+      <a class="btn" href="/api/export/logs">Export Logs (CSV)</a>
+      <a class="btn adminOnly" href="/api/export/users">Export Users (CSV)</a>
+    </div>
+
+    <div class="panel-note">
+      Tip: You can open CSV in Excel and save as PDF if needed.
+    </div>
+  </section>
+</div>
+
+      </main>
+
+      <script src="/js/api.js"></script>
+      <script src="/js/app.js"></script>
+      <script src="/js/dashboard.js"></script>
+    </body>
+    </html>

@@ -1,0 +1,84 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Users - Inventory</title>
+      <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body class="bg">
+      <div class="overlay"></div>
+
+      <header class="topbar">
+        <div class="brand">INVENTORY</div>
+        <nav class="nav">
+          <a href="/dashboard.html" class="navlink">Dashboard</a>
+          <a href="/stock.html" class="navlink">Stock</a>
+          <a href="/inventory.html" class="navlink">Inventory</a>
+          <a href="/users.html" class="navlink adminOnly">Users</a>
+          <a href="/logs.html" class="navlink">Logs</a>
+        </nav>
+        <div class="right">
+          <div id="me" class="me">...</div>
+          <button id="btnLogout" class="btn">Log Out</button>
+        </div>
+      </header>
+
+      <main class="main">
+
+<div class="page-title">Users (Admin)</div>
+
+<div class="panel">
+  <div class="toolbar">
+    <div class="field">
+      <input id="q" class="input" placeholder="Search username / role / status..." />
+    </div>
+    <button id="btnSearch" class="btn">Search</button>
+    <button id="btnRefresh" class="btn">Refresh</button>
+  </div>
+
+  <div class="form-grid">
+    <div>
+      <label class="label">Username</label>
+      <input id="username" class="input" />
+    </div>
+    <div>
+      <label class="label">Password (leave blank if no change)</label>
+      <input id="password" class="input" type="password" />
+    </div>
+    <div>
+      <label class="label">Role</label>
+      <select id="role" class="input">
+        <option value="user">user</option>
+        <option value="admin">admin</option>
+      </select>
+    </div>
+    <div>
+      <label class="label">Status</label>
+      <select id="status" class="input">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button id="btnAdd" class="btn primary">ADD</button>
+    <button id="btnUpdate" class="btn" disabled>UPDATE</button>
+    <button id="btnDelete" class="btn danger" disabled>DELETE</button>
+    <button id="btnClear" class="btn">CLEAR</button>
+  </div>
+
+  <table class="table" id="userTable">
+    <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+      </main>
+
+      <script src="/js/api.js"></script>
+      <script src="/js/app.js"></script>
+      <script src="/js/users.js"></script>
+    </body>
+    </html>

@@ -1,0 +1,53 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Logs - Inventory</title>
+      <link rel="stylesheet" href="/css/styles.css" />
+    </head>
+    <body class="bg">
+      <div class="overlay"></div>
+
+      <header class="topbar">
+        <div class="brand">INVENTORY</div>
+        <nav class="nav">
+          <a href="/dashboard.html" class="navlink">Dashboard</a>
+          <a href="/stock.html" class="navlink">Stock</a>
+          <a href="/inventory.html" class="navlink">Inventory</a>
+          <a href="/users.html" class="navlink adminOnly">Users</a>
+          <a href="/logs.html" class="navlink">Logs</a>
+        </nav>
+        <div class="right">
+          <div id="me" class="me">...</div>
+          <button id="btnLogout" class="btn">Log Out</button>
+        </div>
+      </header>
+
+      <main class="main">
+
+<div class="page-title">Logs</div>
+
+<div class="panel">
+  <div class="toolbar">
+    <div class="field">
+      <input id="q" class="input" placeholder="Search username / action / details..." />
+    </div>
+    <button id="btnSearch" class="btn">Search</button>
+    <button id="btnRefresh" class="btn">Refresh</button>
+    <a class="btn" href="/api/export/logs">Export CSV</a>
+  </div>
+
+  <table class="table" id="logTable">
+    <thead><tr><th>ID</th><th>DateTime</th><th>User</th><th>Action</th><th>Details</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+      </main>
+
+      <script src="/js/api.js"></script>
+      <script src="/js/app.js"></script>
+      <script src="/js/logs.js"></script>
+    </body>
+    </html>
